@@ -1,0 +1,39 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: homepage
+  namespace: homepage
+data:
+  kubernetes.yaml: |
+    mode: cluster
+  settings.yaml: |
+    title: lab
+    theme: dark
+  widgets.yaml: |
+    - kubernetes:
+        cluster:
+          show: true
+          cpu: true
+          memory: true
+          showLabel: true
+          label: "lab"
+        nodes:
+          show: true
+          cpu: true
+          memory: true
+    - resources:
+        cpu: true
+        memory: true
+        disk: /
+  services.yaml: |
+    - Cluster:
+        - Homepage:
+            href: http://homepage.192.168.100.208.nip.io
+            description: This dashboard
+  bookmarks.yaml: |
+    - Code:
+        - homelab-gitops:
+            - href: https://github.com/codecalligrapher/homelab-gitops
+  docker.yaml: ""
+  custom.css: ""
+  custom.js: ""
